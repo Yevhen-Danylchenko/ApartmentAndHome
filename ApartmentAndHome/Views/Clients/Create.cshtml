@@ -1,0 +1,38 @@
+﻿@model ApartmentAndHome.Models.Client
+
+@{
+    ViewData["Title"] = "Create Client";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Create New Client</h2>
+
+    <form asp-action="Create" method="post" class="needs-validation" novalidate>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ContactInfo" class="form-label"></label>
+            <input asp-for="ContactInfo" class="form-control" />
+            <span asp-validation-for="ContactInfo" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="History" class="form-label"></label>
+            <textarea asp-for="History" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="History" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create</button>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Back to List</a>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,100 @@
+﻿@model IEnumerable<ApartmentAndHome.Models.Property>
+
+@{
+    ViewData["Title"] = "Home";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="text-center mb-4">Welcome</h1>
+
+            <div class="row g-4 mb-5">
+                <!-- Client -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Clients</h5>
+                            <p class="card-text">Manage client information and details.</p>
+                            <a asp-controller="Clients" asp-action="Index" class="btn btn-primary w-100">Go to Clients</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Client -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Create Clients</h5>
+                            <p class="card-text">View and manage create client listings.</p>
+                            <a asp-controller="Clients" asp-action="Create" class="btn btn-success w-100">Go to Create</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Create</h5>
+                            <p class="card-text">View and manage create listings.</p>
+                            <a asp-controller="Property" asp-action="Create" class="btn btn-success w-100">Go to Create</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Reports</h5>
+                            <p class="card-text">Generate and view reports.</p>
+                            <a asp-controller="Account" asp-action="Report" class="btn btn-info w-100">Go to Reports</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bootstrap table with apartments -->
+            <h2 class="mb-3">Available Apartments & Properties</h2>
+            <table class="table table-striped table-bordered shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Address</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Price</th>
+                        <th>Photos</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var property in Model)
+                    {
+                        <tr>
+                            <td>@property.Address</td>
+                            <td>@property.Type</td>
+                            <td>@property.Status</td>
+                            <td>@property.Price</td>
+                            <td>
+                                @if (property.Photos != null && property.Photos.Any())
+                                {
+                                    <img src="@property.Photos.First()" alt="Photo" class="img-thumbnail" style="max-height:80px;" />
+                                }
+                                else
+                                {
+                                    <span>No photo</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-controller="Property" asp-action="Details" asp-route-id="@property.Id" class="btn btn-sm btn-info">Details</a>
+                                <a asp-controller="Property" asp-action="Edit" asp-route-id="@property.Id" class="btn btn-sm btn-warning">Edit</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
